@@ -1,0 +1,100 @@
+.memory-game {
+	position: relative;
+	perspective: 700px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.memory-game h1 {
+	font-size: 30px;
+}
+
+/* Card section */
+#cards-wrapper {
+	margin: auto;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-gap: 10px;
+	position: relative;
+	padding: 0;
+}
+
+
+/* SELVE KORTET */
+.card {
+	list-style-type: none;
+	position: relative;
+	width: 100px;
+	height: 100px;
+	transform-style: preserve-3d;
+	transition: transform 0.6s;
+}
+
+.card:not(.done) {
+	cursor: pointer;
+}
+
+/* når kortet er aktivt (flip) */
+.card.show {
+	transform: rotateY(180deg);
+}
+
+/* begge sider */
+.card span {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	backface-visibility: hidden;
+	border-radius: 8px;
+	font-size: 22px;
+	font-weight: bold;
+}
+
+/* forsiden */
+.card .front {
+	background-color: #f18034;
+}
+
+/* bagsiden */
+.card .back {
+	background: rgb(4 206 249);
+	transform: rotateY(180deg);
+}
+
+/* færdige kort */
+.card.done .back {
+	background-color: green;
+	color: white;
+	font-size: 200%;
+}
+
+/* reset knap */
+.memory-game__reset {
+	margin-top: 16px;
+}
+
+.memory-game__reset-btn {
+	background-color: #df4444;
+	color: white;
+	padding: 5px;
+	border-radius: 5px;
+	border: none;
+}
+
+.memory-game__reset-btn:hover,
+.memory-game__reset-btn:focus {
+	background-color: #fb8332;
+	box-shadow: rgba(0, 0, 0, 0.1) 0 4px 12px;
+	transform: translateY(-1px);
+}
+
+.memory-game__reset-btn:active {
+	background-color: #c85000;
+	box-shadow: rgba(0, 0, 0, 0.06) 0 2px 4px;
+	transform: translateY(0);
+}
